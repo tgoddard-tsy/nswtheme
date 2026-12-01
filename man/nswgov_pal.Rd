@@ -15,37 +15,53 @@ nswgov_pal(
   pattern = FALSE
 )
 
-nswgov_ramp_pal(
-  colours = NULL,
-  na.colour = grey_04,
-  reverse = FALSE,
-  alpha = TRUE
-)
+nswgov_ramp_pal(colours = NULL, reverse = FALSE, alpha = TRUE)
 }
 \arguments{
-\item{colour_cols}{Character vector specifying the "colour columns" to use from the palette. For example, \code{c("Blue", "Green", "Red")}.}
+\item{colour_cols}{Character vector specifying the colour columns to use
+from the palette. For example, \code{c("Blue", "Green", "Red")}.}
 
-\item{tonal_rows}{Numeric or character vector specifying the "tonal rows" to use from the palette. Values must correspond to tonal rows 1 to 4;
-for example, \code{1:3} or \code{c("01", "02", "03")}. If \code{NULL}, tonal rows are selected automatically based on the number of values needed.}
+\item{tonal_rows}{Numeric or character vector specifying the tonal rows to
+use from the palette. Values must correspond to tonal rows 1 to 4; for
+example, \code{1:3} or \code{c("01", "02", "03")}. If \code{NULL}, tonal rows are selected
+automatically based on the number of values needed.}
 
-\item{hierarchy}{Character vector specifying how to sort/cycle through the colour palette. Defaults to \code{c("colour_col", "tonal_row")} which will sort by \code{colour_col} first and then \code{tonal_row} - e.g. Blue 01, ..., Blue 03, Grey 01, ... Grey 03, etc.}
+\item{variant}{Character string selecting the colour-palette variant.
+Currently \code{"base"} or \code{"aboriginal"}. If \code{NULL}, the value set by
+\code{\link[=set_defaults_nsw]{set_defaults_nsw()}} is used, falling back to \code{"base"}.}
 
-\item{colours}{Character vector specifying the colour values to use, e.g. c(green_03, red_02, teal_01). If used, this will override the \code{colour_cols} and \code{tonal_rows} algorithm.}
+\item{hierarchy}{Character vector specifying how to sort and cycle through
+the colour palette. Defaults to \code{c("colour_col", "tonal_row")}, which sorts
+by colour column first and then tonal row, for example Blue 01, ..., Blue 03,
+Grey 01, ..., Grey 03.}
 
-\item{reverse}{Logical. If \code{TRUE}, reverses the colours in the selected palette. \code{FALSE} by default.}
+\item{colours}{Character vector specifying colour values directly, for
+example \code{c(green_03, red_02, teal_01)}. If supplied, this overrides the
+\code{colour_cols} and \code{tonal_rows} selection.}
 
-\item{pattern}{Logical. Whether to use the tonal-row defaults for pattern fills. Used by \code{scale_pattern_fill_nsw()}.}
+\item{reverse}{Logical. If \code{TRUE}, reverse the selected palette. Defaults to
+\code{FALSE}.}
+
+\item{pattern}{Logical. Whether to use the tonal-row defaults intended for
+pattern fills. Used by \code{\link[=scale_pattern_fill_nsw]{scale_pattern_fill_nsw()}}.}
+
+\item{alpha}{Logical. Whether colour interpolation should include the alpha
+channel. Used by \code{\link[=nswgov_ramp_pal]{nswgov_ramp_pal()}}.}
 }
 \value{
-A palette function that takes the number of colours required, \code{n}, and returns a character vector of colour values.
+A palette function that takes the number of colours required, \code{n},
+and returns a character vector of colour values.
 }
 \description{
-A palette function for selecting colours from the  \emph{NSW Government} palette. \code{nswgov_pal()} returns a function that generates the requested number of colours.
+Select colours from the NSW Government palette.
+\code{nswgov_pal()} returns a function that generates the requested number of
+colours.
 }
 \section{Automatic tonal-row selection}{
 
-If \code{tonal_rows = NULL}, the palette automatically selects tonal rows according to the number of colours required.
-This is intended to provide a suitable default while allowing tonal-row selection to be overridden explicitly when required.
+If \code{tonal_rows = NULL}, the palette automatically selects tonal rows
+according to the number of colours required. This provides suitable defaults
+while allowing tonal-row selection to be overridden explicitly.
 }
 
 \section{Palette selection}{
@@ -54,7 +70,8 @@ Colours can be selected by specifying \code{colour_cols} and \code{tonal_rows}.
 Alternatively, \code{colours} can be used to supply colour values directly,
 overriding colour-column and tonal-row selection.
 
-If no colour selection is supplied, palette defaults set by \code{set_defaults_nsw()} are used where available.
+If no colour selection is supplied, palette defaults set by
+\code{\link[=set_defaults_nsw]{set_defaults_nsw()}} are used where available.
 }
 
 \section{Illustration}{
@@ -63,7 +80,7 @@ If no colour selection is supplied, palette defaults set by \code{set_defaults_n
 }
 
 \examples{
-# E.g. Six colours using the default palette
+# Six colours using the default palette
 nswgov_pal()(6)
 
 # Select particular colour columns and tonal rows
@@ -82,11 +99,12 @@ scales::show_col(
 
 }
 \references{
-Masterbrand quick reference guide: \url{https://www.nsw.gov.au/sites/default/files/2022-01/Quick_Reference_Guide_Masterbrand.pdf}
+Masterbrand quick reference guide:
+\url{https://www.nsw.gov.au/sites/default/files/2022-01/Quick_Reference_Guide_Masterbrand.pdf}
 }
 \seealso{
-\code{scale_colour_nsw()} and \code{scale_fill_nsw()} for applying the palette to
+\code{\link[=scale_colour_nsw]{scale_colour_nsw()}} and \code{\link[=scale_fill_nsw]{scale_fill_nsw()}} for applying the palette to
 ggplot2 scales.
 
-\code{nswgov_palette_df} for the underlying NSW Government palette data.
+\code{\link{nswgov_palette_df}} for the underlying NSW Government palette data.
 }

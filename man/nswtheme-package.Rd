@@ -4,17 +4,19 @@
 \name{nswtheme-package}
 \alias{nswtheme}
 \alias{nswtheme-package}
-\title{nswtheme: Apply the NSW Government Brand to Data Visualisations}
+\title{nswtheme}
 \description{
-Themes, colour palettes, scales and other tools for creating data visualisations and tables consistent with NSW Government brand guidelines. Provides themes and scales for 'ggplot2', formatting for 'flextable', and helpers for common data visualisation tasks.
+Tools for creating data visualisations and tables consistent with the
+NSW Government brand.
 }
-\section{How to use with \code{ggplot2}}{
+\section{How to use with ggplot2}{
 
 \itemize{
-\item{Run \code{\link{set_defaults_nsw}()} to update defaults and load fonts}
-\item{Once you've created a chart with \code{ggplot2}, you can edit the theme elements to suit your needs with \code{\link[ggplot2]{theme}()}. For example, \code{legend.position}.}
-\item{You can change the colour scheme by using \code{\link{scale_colour}_nsw()} or similar, depending on the mapping/aesthetics used.}
-\item{Save a plot using \code{\link{ggsave_nsw}()}.}
+\item Run \code{\link[=set_defaults_nsw]{set_defaults_nsw()}} to update visual defaults.
+\item Create charts using ggplot2 as usual. Theme elements can be customised with \code{\link[ggplot2:theme]{ggplot2::theme()}}.
+\item Change colour schemes using \code{\link[=scale_colour_nsw]{scale_colour_nsw()}}, \code{\link[=scale_fill_nsw]{scale_fill_nsw()}}, and related scale functions.
+\item Preview plots at standard output dimensions using \code{\link[=preview_nsw]{preview_nsw()}}.
+\item Save plots using \code{\link[=ggsave_nsw]{ggsave_nsw()}}.
 }
 }
 
@@ -24,7 +26,8 @@ Themes, colour palettes, scales and other tools for creating data visualisations
 }
 
 \references{
-Masterbrand quick reference guide: \url{https://www.nsw.gov.au/sites/default/files/2022-01/Quick_Reference_Guide_Masterbrand.pdf}
+Masterbrand quick reference guide:
+\url{https://www.nsw.gov.au/sites/default/files/2022-01/Quick_Reference_Guide_Masterbrand.pdf}
 }
 \author{
 \strong{Maintainer}: Tyson Goddard \email{tyson.goddard@treasury.nsw.gov.au}

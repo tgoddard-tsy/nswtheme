@@ -2,8 +2,6 @@
 % Please edit documentation in R/theme_flextable.R
 \name{theme_nsw_flextable}
 \alias{theme_nsw_flextable}
-\alias{theme_tsy_flextable}
-\alias{theme_nsw_flextable_budget}
 \title{NSW Government flextable themes}
 \usage{
 theme_nsw_flextable(
@@ -17,32 +15,6 @@ theme_nsw_flextable(
   even_header = blue_01,
   odd_body = paper,
   even_body = accent
-)
-
-theme_tsy_flextable(
-  x,
-  base_size = 9,
-  digits = 1,
-  ink = grey_01,
-  paper = "white",
-  accent = green_04,
-  odd_header = teal_01,
-  even_header = teal_01,
-  odd_body = "transparent",
-  even_body = accent
-)
-
-theme_nsw_flextable_budget(
-  x,
-  base_size = 8,
-  digits = 1,
-  ink = "black",
-  paper = "transparent",
-  accent = grey_04,
-  odd_header = accent,
-  even_header = accent,
-  odd_body = paper,
-  even_body = paper
 )
 }
 \arguments{
@@ -71,10 +43,6 @@ A formatted \code{\link[flextable:flextable]{flextable::flextable()}} object.
 Apply NSW Government styling to a \code{\link[flextable:flextable]{flextable::flextable()}} object.
 }
 \details{
-\code{theme_nsw_flextable()} provides the standard NSW Government table theme.
-\code{theme_tsy_flextable()} applies NSW Treasury colours, while
-\code{theme_nsw_flextable_budget()} provides defaults for Budget tables.
-
 The themes format table fonts, text colours, borders, header and body
 backgrounds, alignment and numeric values.
 }
@@ -85,12 +53,6 @@ ft <- flextable(head(airquality))
 
 # Standard NSW Government theme
 theme_nsw_flextable(ft)
-
-# NSW Treasury theme
-theme_tsy_flextable(ft)
-
-# Budget theme
-theme_nsw_flextable_budget(ft)
 
 }
 \seealso{

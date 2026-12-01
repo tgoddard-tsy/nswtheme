@@ -5,8 +5,20 @@
 #' * `fy()` takes a vector of dates and returns financial years as a
 #'   character vector.
 #'
-#' @param ... Arguments passed on to [scales::number()].
+#' @param accuracy Number to round to. If `NULL`, determined automatically.
+#' @param scale Scaling factor applied to values before formatting.
+#' @param prefix,suffix Character strings added before or after formatted values.
+#' @param big.mark Character used between groups of digits before the decimal
+#'   mark.
+#' @param decimal.mark Character used as the decimal mark.
+#' @param trim Logical. If `TRUE`, trim leading and trailing spaces.
+#' @param drop0trailing Logical. If `TRUE`, drop trailing zeros after the
+#'   decimal mark.
+#' @param ... Additional arguments passed to [scales::number()].
 #' @param x Dates to translate into financial years.
+#' @param sep Character string separating the two years in a financial-year
+#'   label. Defaults to an en dash.
+#'
 #' @name label_nsw
 NULL
 
@@ -18,32 +30,29 @@ en_dash <- "\u2013"
 #' @export
 em_dash <- "\u2014"
 
+utils::globalVariables(c(
+  "en_dash",
+  "em_dash"
+))
 
 #' @rdname label_nsw
 #' @export
-fy <- Vectorize(function(x, sep = en_dash) {
+fy <- function(x, sep = en_dash) {
+  x <- as.Date(x)
   
-  if (lubridate::month(x) <= 6) {
-    
-    # If date is Jan-Jun, use the previous and current years.
-    fy_label <- paste0(
-      lubridate::year(x) - 1,
-      sep,
-      sprintf("%02d", lubridate::year(x) %% 100)
-    )
-    
-  } else {
-    
-    # If date is Jul-Dec, use the current and following years.
-    fy_label <- paste0(
-      lubridate::year(x),
-      sep,
-      sprintf("%02d", (lubridate::year(x) + 1) %% 100)
-    )
-  }
+  year <- as.integer(format(x, "%Y"))
+  month <- as.integer(format(x, "%m"))
   
-  fy_label
-})
+  # If month is Jan-Jun, then it would be H2 of the FY
+  start_year <- ifelse(month <= 6, year - 1L, year)
+  end_year <- start_year + 1L
+  
+  paste0(
+    start_year,
+    sep,
+    sprintf("%02d", end_year %% 100)
+  )
+}
 
 
 # Convert date-scale limits to Date values.
@@ -81,22 +90,18 @@ date_limits_nsw <- function(limits, FY = FALSE) {
   
   if (start_is_year) {
     start <- if (FY) {
-      lubridate::make_date(
-        year = start - 1,
-        month = 7,
-        day = 1
+      as.Date(
+        sprintf("%d-07-01", start - 1)
       )
     } else {
-      lubridate::make_date(
-        year = start,
-        month = 1,
-        day = 1
+      as.Date(
+        sprintf("%d-01-01", start)
       )
     }
   } else if (is.numeric(start)) {
     start <- as.Date(
       start,
-      origin = lubridate::origin
+      origin = "1970-01-01"
     )
   } else {
     start <- as.Date(start)
@@ -104,22 +109,18 @@ date_limits_nsw <- function(limits, FY = FALSE) {
   
   if (end_is_year) {
     end <- if (FY) {
-      lubridate::make_date(
-        year = end,
-        month = 6,
-        day = 30
+      as.Date(
+        sprintf("%d-06-30", end)
       )
     } else {
-      lubridate::make_date(
-        year = end,
-        month = 12,
-        day = 31
+      as.Date(
+        sprintf("%d-12-31", end)
       )
     }
   } else if (is.numeric(end)) {
     end <- as.Date(
       end,
-      origin = lubridate::origin
+      origin = "1970-01-01"
     )
   } else {
     end <- as.Date(end)
@@ -143,6 +144,7 @@ date_limits_nsw <- function(limits, FY = FALSE) {
   
   limits_out
 }
+
 
 # Construct the break function used by the NSW date scales.
 date_breaks_nsw <- function(
@@ -199,7 +201,7 @@ date_breaks_nsw <- function(
     # This gives the final visible tick a complete period over which its
     # label can be centred.
     next_tick <- seq.Date(
-      from = tail(ticks, 1),
+      from = ticks[length(ticks)],
       by = by,
       length.out = 2L
     )[2]
@@ -339,74 +341,6 @@ date_labels_nsw <- function(
       return(labels)
     }
 
-    if (label_between_ticks) {
-      
-      labels <- rep("", length(x))
-      
-      # This should normally be unnecessary because date_breaks_nsw() now
-      # removes out-of-range breaks. Retain it defensively so an NA break can
-      # never become the literal label "NA".
-      valid_positions <- which(!missing)
-      
-      if (length(valid_positions) < 2L) {
-        return(labels)
-      }
-      
-      tick_positions <- valid_positions[
-        seq.int(
-          from = 1L,
-          to = length(valid_positions),
-          by = 2L
-        )
-      ]
-      
-      midpoint_positions <- valid_positions[
-        seq.int(
-          from = 2L,
-          to = length(valid_positions),
-          by = 2L
-        )
-      ]
-      
-      if (length(midpoint_positions) == 0L) {
-        return(labels)
-      }
-      
-      # Each midpoint is labelled using the preceding period-start tick.
-      period_dates <- x[tick_positions]
-      
-      n_periods <- min(
-        length(period_dates),
-        length(midpoint_positions)
-      )
-      
-      period_dates <- period_dates[seq_len(n_periods)]
-      midpoint_positions <- midpoint_positions[seq_len(n_periods)]
-      
-      period_labels <- if (FY) {
-        fy(period_dates)
-      } else {
-        format.Date(period_dates, format)
-      }
-      
-      keep_periods <- seq.int(
-        from = 1L + label_skip,
-        to = n_periods,
-        by = label_every
-      )
-      
-      keep_periods <- keep_periods[
-        keep_periods <= n_periods
-      ]
-      
-      if (length(keep_periods) > 0L) {
-        labels[midpoint_positions[keep_periods]] <-
-          period_labels[keep_periods]
-      }
-      
-      return(labels)
-    }
-    
     labels <- rep("", length(x))
     
     valid_positions <- which(!missing)

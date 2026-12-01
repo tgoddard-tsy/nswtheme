@@ -31,14 +31,9 @@ scale_fill_nsw(
   ...
 )
 
-scale_colour_nsw_ramp(
-  colours = NULL,
-  na.colour = grey_04,
-  reverse = FALSE,
-  ...
-)
+scale_colour_nsw_ramp(colours = NULL, na.value = grey_04, reverse = FALSE, ...)
 
-scale_fill_nsw_ramp(colours = NULL, na.colour = grey_04, reverse = FALSE, ...)
+scale_fill_nsw_ramp(colours = NULL, na.value = grey_04, reverse = FALSE, ...)
 
 scale_colour_nsw_gradient(
   colours = NULL,
@@ -68,33 +63,60 @@ scale_pattern_fill_nsw(
 )
 }
 \arguments{
-\item{colour_cols}{Character vector specifying the "colour columns" to use from the palette. For example, \code{c("Blue", "Green", "Red")}.}
+\item{colour_cols}{Character vector specifying the colour columns to use
+from the palette. For example, \code{c("Blue", "Green", "Red")}.}
 
-\item{tonal_rows}{Numeric or character vector specifying the "tonal rows" to use from the palette. Values must correspond to tonal rows 1 to 4;
-for example, \code{1:3} or \code{c("01", "02", "03")}. If \code{NULL}, tonal rows are selected automatically based on the number of values needed.}
+\item{tonal_rows}{Numeric or character vector specifying the tonal rows to
+use from the palette. Values must correspond to tonal rows 1 to 4; for
+example, \code{1:3} or \code{c("01", "02", "03")}. If \code{NULL}, tonal rows are selected
+automatically based on the number of values needed.}
 
-\item{hierarchy}{Character vector specifying how to sort/cycle through the colour palette. Defaults to \code{c("colour_col", "tonal_row")} which will sort by \code{colour_col} first and then \code{tonal_row} - e.g. Blue 01, ..., Blue 03, Grey 01, ... Grey 03, etc.}
+\item{variant}{Character string selecting the colour-palette variant.
+Currently \code{"base"} or \code{"aboriginal"}. If \code{NULL}, the value set by
+\code{\link[=set_defaults_nsw]{set_defaults_nsw()}} is used, falling back to \code{"base"}.}
 
-\item{colours}{Character vector specifying the colour values to use, e.g. c(green_03, red_02, teal_01). If used, this will override the \code{colour_cols} and \code{tonal_rows} algorithm.}
+\item{hierarchy}{Character vector specifying how to sort and cycle through
+the colour palette. Defaults to \code{c("colour_col", "tonal_row")}, which sorts
+by colour column first and then tonal row, for example Blue 01, ..., Blue 03,
+Grey 01, ..., Grey 03.}
 
-\item{reverse}{Logical. If \code{TRUE}, reverses the colours in the selected palette. \code{FALSE} by default.}
+\item{colours}{Character vector specifying colour values directly, for
+example \code{c(green_03, red_02, teal_01)}. If supplied, this overrides the
+\code{colour_cols} and \code{tonal_rows} selection.}
 
-\item{...}{Arguments passed on to \code{\link[ggplot2]{discrete_scale}()}, \code{\link[ggplot2]{scale_colour_gradientn}()} or \code{\link[ggplot2]{scale_fill_gradientn}()}.}
+\item{reverse}{Logical. If \code{TRUE}, reverse the selected palette. Defaults to
+\code{FALSE}.}
 
-\item{binned}{Logical. For continuous scales (gradient), deciding whether to bin continuous data into groups. \code{FALSE} by default.}
+\item{...}{Arguments passed to \code{\link[ggplot2:discrete_scale]{ggplot2::discrete_scale()}},
+\code{\link[ggplot2:scale_colour_gradientn]{ggplot2::scale_colour_gradientn()}} or \code{\link[ggplot2:scale_fill_gradientn]{ggplot2::scale_fill_gradientn()}}.}
+
+\item{na.value}{Colour used for missing values. Defaults to \code{grey_04}.}
+
+\item{binned}{Logical. For continuous gradient scales, whether to bin
+continuous data into groups. Defaults to \code{FALSE}.}
+
+\item{patterns}{Character vector of pattern types used by
+\code{\link[=scale_pattern_fill_nsw]{scale_pattern_fill_nsw()}}.}
 }
 \description{
-Colour scales using values from the \emph{NSW Government} palette.
-The \emph{NSW Government} palette is organised into colour columns and tonal rows.
-colour_cols selects the colour families, while tonal_rows selects the shades within those families.
+Colour scales using values from the NSW Government palette.
+}
+\details{
+The NSW Government palette is organised into colour columns and tonal rows.
+\code{colour_cols} selects the colour families, while \code{tonal_rows} selects the
+shades within those families.
 }
 \section{Types of colour scales}{
 
-There are three types of colour and fill scales provided:
+
+There are three types of colour and fill scales:
 \itemize{
-\item{\code{scale_colour_nsw()} and \code{scale_fill_nsw()} use discrete colours from the NSW Government palette.}
-\item{\code{scale_colour_nsw_ramp()} and \code{scale_fill_nsw_ramp()} interpolate between colours to create a gradient-like colour palette that can be applied to discrete data.}
-\item{\code{scale_colour_nsw_gradient()} and \code{scale_fill_nsw_gradient()} provide continuous colour scales.}
+\item \code{\link[=scale_colour_nsw]{scale_colour_nsw()}} and \code{\link[=scale_fill_nsw]{scale_fill_nsw()}} use discrete colours from the
+NSW Government palette.
+\item \code{\link[=scale_colour_nsw_ramp]{scale_colour_nsw_ramp()}} and \code{\link[=scale_fill_nsw_ramp]{scale_fill_nsw_ramp()}} interpolate between
+colours to create a gradient-like palette for discrete data.
+\item \code{\link[=scale_colour_nsw_gradient]{scale_colour_nsw_gradient()}} and \code{\link[=scale_fill_nsw_gradient]{scale_fill_nsw_gradient()}} provide
+continuous colour scales.
 }
 }
 
@@ -127,10 +149,13 @@ p + scale_colour_nsw(
   tonal_rows = 1:3,
   hierarchy = c("tonal_row", "colour_col")
 )
+
 }
 \references{
-Masterbrand quick reference guide: \url{https://www.nsw.gov.au/sites/default/files/2022-01/Quick_Reference_Guide_Masterbrand.pdf}
+Masterbrand quick reference guide:
+\url{https://www.nsw.gov.au/sites/default/files/2022-01/Quick_Reference_Guide_Masterbrand.pdf}
 }
 \seealso{
-\code{nswgov_pal()} for details of palette selection and automatic tonal-row selection.
+\code{\link[=nswgov_pal]{nswgov_pal()}} for details of palette selection and automatic tonal-row
+selection.
 }

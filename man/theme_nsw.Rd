@@ -14,10 +14,10 @@ theme_nsw(
   base_family = NULL,
   header_family = NULL,
   ink = NULL,
+  ink_gridlines = NULL,
+  ink_title = blue_01,
   paper = NULL,
   accent = NULL,
-  ink_geom = NULL,
-  ink_title = blue_01,
   strip_background = NULL,
   strip_text = NULL,
   legend.position = "inside",
@@ -28,14 +28,6 @@ theme_nsw(
 
 theme_nsw_map(
   water_background = FALSE,
-  textbox = FALSE,
-  base_size = 9,
-  base_line_size = base_size/22,
-  base_family = "Public Sans",
-  header_family = "Public Sans SemiBold",
-  ink = grey_01,
-  paper = "white",
-  accent = grey_04,
   legend.position = c(0.97, 0.03),
   legend.justification = c(1, 0),
   ...
@@ -49,6 +41,8 @@ plot title and caption.}
 display. One of \code{"both"}, \code{"y"}, \code{"x"} or \code{"none"}. If \code{NULL}, the
 selected style determines the default.}
 
+\item{palette_variant}{Character string selecting the colour-palette variant.}
+
 \item{base_size}{Base font size, in points.}
 
 \item{base_line_size}{Base line width.}
@@ -59,9 +53,17 @@ selected style determines the default.}
 
 \item{ink}{Foreground colour used for text, axes and other theme elements.}
 
+\item{ink_gridlines}{Colour used for major grid lines.}
+
+\item{ink_title}{Colour used for plot titles, subtitles and tags.}
+
 \item{paper}{Background colour used for the plot.}
 
 \item{accent}{Accent colour used for grid lines and other theme elements.}
+
+\item{strip_background}{Background colour used for facet strips.}
+
+\item{strip_text}{Text colour used for facet strips.}
 
 \item{legend.position}{Position of the legend. Defaults to \code{"inside"} for
 \code{theme_nsw()}.}

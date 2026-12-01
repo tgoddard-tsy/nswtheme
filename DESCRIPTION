@@ -14,11 +14,11 @@ Depends:
 Imports: 
     dplyr,
     extrafont,
-    flextable,
-    lubridate,
+    rlang,
     scales,
     systemfonts
 Suggests: 
+    flextable,
     ggpattern,
     ggtext,
     knitr,

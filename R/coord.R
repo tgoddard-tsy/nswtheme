@@ -40,11 +40,19 @@ NULL
 #' @rdname coord_nsw
 #' @export
 coord_flip_nsw <- function(...){
+  defaults <- getOption("nswtheme.defaults", list())
+  
+  grid <- gridlines_nsw(
+    gridlines = defaults$gridlines %||% "both",
+    ink_gridlines = defaults$ink_gridlines %||% grey_04,
+    flip = TRUE
+  )
+
   list(
-    ggplot2::coord_flip(...), 
+    ggplot2::coord_flip(...),
     ggplot2::theme(
-      panel.grid.major.x = element_line(linetype = 1, colour = grey_04),
-      panel.grid.major.y = element_blank()
+      panel.grid.major.x = grid$x,
+      panel.grid.major.y = grid$y
     )
   )
 }

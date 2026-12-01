@@ -6,9 +6,9 @@
 \usage{
 ggsave_nsw(
   filename,
-  plot = last_plot(),
-  width = 15.24,
-  height = 9.98,
+  plot = ggplot2::last_plot(),
+  width = NULL,
+  height = NULL,
   units = "cm",
   dpi = 700,
   device = NULL,
@@ -18,11 +18,11 @@ ggsave_nsw(
 \arguments{
 \item{filename}{File name for the saved plot.}
 
-\item{plot}{Plot or grid object to save. Defaults to
+\item{plot}{Plot to calculate dimensions for. Defaults to
 \code{\link[ggplot2:last_plot]{ggplot2::last_plot()}}.}
 
-\item{width, height}{Plot dimensions. Defaults to \code{15.24} cm wide and
-\code{9.98} cm high.}
+\item{width, height}{Plot dimensions. If \code{NULL}, the NSW Government
+defaults are used.}
 
 \item{units}{Units for \code{width} and \code{height}. Defaults to \code{"cm"}.}
 
@@ -37,17 +37,43 @@ selected from the file extension where supported.}
 Invisibly returns the value returned by \code{\link[ggplot2:ggsave]{ggplot2::ggsave()}}.
 }
 \description{
-A wrapper around \code{\link[ggplot2:ggsave]{ggplot2::ggsave()}} with convenient default dimensions
-and output devices.
+Save a plot using standard NSW Government dimensions and convenient
+output-device defaults.
 }
 \details{
-\code{ggsave_nsw()}:
-\itemize{
-\item defaults to a size of 15.24 cm by 9.98 cm;
-\item slightly increases the default height when the plot has a title; and
-\item selects a Cairo device automatically for PDF and EPS output.
+\code{ggsave_nsw()} is a wrapper around \code{\link[ggplot2:ggsave]{ggplot2::ggsave()}}. Plot dimensions
+are resolved using \code{\link[=dimensions_nsw]{dimensions_nsw()}}, giving the same dimensions used
+by \code{\link[=preview_nsw]{preview_nsw()}}.
+
+For PDF and EPS output, an appropriate Cairo graphics device is selected
+automatically unless \code{device} is supplied.
+}
+\examples{
+library(ggplot2)
+
+p <- ggplot(mpg, aes(displ, hwy)) +
+  geom_point() +
+  labs(title = "Fuel economy")
+
+\dontrun{
+# Save using the standard NSW dimensions
+ggsave_nsw(
+  "charts_folder/fuel-economy.png",
+  p
+)
+
+# Override the default dimensions
+ggsave_nsw(
+  "charts_folder/fuel-economy.png",
+  p,
+  width = 20,
+  height = 12
+)
 }
 }
 \references{
 \url{https://nswgov.sharepoint.com/sites/inside-treasury/SitePages/Brand-Hub.aspx}
+}
+\seealso{
+\code{\link[=dimensions_nsw]{dimensions_nsw()}}, \code{\link[=preview_nsw]{preview_nsw()}}, \code{\link[ggplot2:ggsave]{ggplot2::ggsave()}}
 }

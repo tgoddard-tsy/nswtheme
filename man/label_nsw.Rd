@@ -27,9 +27,28 @@ em_dash
 fy(x, sep = en_dash)
 }
 \arguments{
-\item{...}{Arguments passed on to \code{\link[scales:number]{scales::number()}}.}
+\item{accuracy}{Number to round to. If \code{NULL}, determined automatically.}
+
+\item{scale}{Scaling factor applied to values before formatting.}
+
+\item{prefix, suffix}{Character strings added before or after formatted values.}
+
+\item{big.mark}{Character used between groups of digits before the decimal
+mark.}
+
+\item{decimal.mark}{Character used as the decimal mark.}
+
+\item{trim}{Logical. If \code{TRUE}, trim leading and trailing spaces.}
+
+\item{drop0trailing}{Logical. If \code{TRUE}, drop trailing zeros after the
+decimal mark.}
+
+\item{...}{Additional arguments passed to \code{\link[scales:number]{scales::number()}}.}
 
 \item{x}{Dates to translate into financial years.}
+
+\item{sep}{Character string separating the two years in a financial-year
+label. Defaults to an en dash.}
 }
 \description{
 \itemize{
